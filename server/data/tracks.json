@@ -9,7 +9,9 @@
     "bpm": 104.423,
     "practice_bpm": 83.5384,
     "first_beat_ms": 175.923,
-    "end_ms": 143960.0
+    "end_ms": 143960.0,
+    "audio_format": "wav",
+    "difficulty_stars": 4
   },
   {
     "slug": "mirrorball-time",
@@ -21,7 +23,9 @@
     "bpm": 100.0,
     "practice_bpm": 80.0,
     "first_beat_ms": 195.0,
-    "end_ms": 190995.0
+    "end_ms": 190995.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 3
   },
   {
     "slug": "guruguru-time",
@@ -33,7 +37,9 @@
     "bpm": 100.0,
     "practice_bpm": 80.0,
     "first_beat_ms": 406.0,
-    "end_ms": 59806.0
+    "end_ms": 59806.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 2
   },
   {
     "slug": "deep-learning-is-far",
@@ -45,7 +51,9 @@
     "bpm": 124.0,
     "practice_bpm": 99.2,
     "first_beat_ms": 0.0,
-    "end_ms": 205150.0
+    "end_ms": 205150.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 4
   },
   {
     "slug": "pulse-aria",
@@ -57,7 +65,9 @@
     "bpm": 132.0,
     "practice_bpm": 105.6,
     "first_beat_ms": 190.0,
-    "end_ms": 218700.0
+    "end_ms": 218700.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 4
   },
   {
     "slug": "ex-cinere-redit-umbra",
@@ -69,7 +79,9 @@
     "bpm": 125.0,
     "practice_bpm": 100.0,
     "first_beat_ms": 110.0,
-    "end_ms": 169800.0
+    "end_ms": 169800.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 5
   },
   {
     "slug": "look-at-my-wrist",
@@ -81,7 +93,9 @@
     "bpm": 110.0,
     "practice_bpm": 88.0,
     "first_beat_ms": 26.0,
-    "end_ms": 148070.0
+    "end_ms": 148070.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 5
   },
   {
     "slug": "half-time-wobble",
@@ -93,7 +107,9 @@
     "bpm": 66.682,
     "practice_bpm": 53.3456,
     "first_beat_ms": 936.0,
-    "end_ms": 208000.0
+    "end_ms": 208000.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 6
   },
   {
     "slug": "bronx-blitz",
@@ -105,7 +121,9 @@
     "bpm": 125.0,
     "practice_bpm": 100.0,
     "first_beat_ms": 419.0,
-    "end_ms": 197150.0
+    "end_ms": 197150.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 6
   },
   {
     "slug": "system-override",
@@ -117,7 +135,9 @@
     "bpm": 94.0,
     "practice_bpm": 75.2,
     "first_beat_ms": 206.0,
-    "end_ms": 227150.0
+    "end_ms": 227150.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 6
   },
   {
     "slug": "wandering-minstrel-waltz",
@@ -129,7 +149,9 @@
     "bpm": 183.1,
     "practice_bpm": 146.48,
     "first_beat_ms": 230.0,
-    "end_ms": 201540.0
+    "end_ms": 201540.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 6
   },
   {
     "slug": "hum-me-home",
@@ -141,7 +163,9 @@
     "bpm": 152.0,
     "practice_bpm": 121.6,
     "first_beat_ms": 269.0,
-    "end_ms": 267310.0
+    "end_ms": 267310.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 7
   },
   {
     "slug": "dance-in-the-fire",
@@ -153,7 +177,9 @@
     "bpm": 140.0,
     "practice_bpm": 112.0,
     "first_beat_ms": 0.0,
-    "end_ms": 246760.0
+    "end_ms": 246760.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 7
   },
   {
     "slug": "tension-up",
@@ -165,7 +191,9 @@
     "bpm": 128.0,
     "practice_bpm": 102.4,
     "first_beat_ms": 0.0,
-    "end_ms": 201520.0
+    "end_ms": 201520.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 7
   },
   {
     "slug": "courtly-crescendo",
@@ -177,7 +205,9 @@
     "bpm": 168.0,
     "practice_bpm": 134.4,
     "first_beat_ms": 400.0,
-    "end_ms": 191920.0
+    "end_ms": 191920.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 8
   },
   {
     "slug": "arcade-sparkle",
@@ -189,7 +219,9 @@
     "bpm": 166.66666666666666,
     "practice_bpm": 133.33333333333334,
     "first_beat_ms": 190.0,
-    "end_ms": 160500.0
+    "end_ms": 160500.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 8
   },
   {
     "slug": "astra",
@@ -201,7 +233,9 @@
     "bpm": 142.0,
     "practice_bpm": 113.6,
     "first_beat_ms": 112.0,
-    "end_ms": 279900.0
+    "end_ms": 279900.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 9
   },
   {
     "slug": "kurayami-no-darkness",
@@ -213,6 +247,8 @@
     "bpm": 170.0,
     "practice_bpm": 136.0,
     "first_beat_ms": 0.0,
-    "end_ms": 216700.0
+    "end_ms": 216700.0,
+    "audio_format": "mp3",
+    "difficulty_stars": 10
   }
 ]

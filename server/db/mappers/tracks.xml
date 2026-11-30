@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mapper namespace="tracks">
+  <select id="list">
+    SELECT t.slug, t.client_key, t.title, t.artist, t.audio_key, t.cover_key, t.sort_order, t.unlock_level,
+           t.status, t.audio_format, t.difficulty_stars, t.created_at, t.updated_at,
+           p.bpm, p.practice_bpm, p.first_beat_ms, p.end_ms
+    FROM tracks t
+    JOIN track_play_settings p ON p.track_id = t.id
+    ORDER BY t.sort_order, t.slug
+  </select>
+
+  <select id="findIdentityForUpdate">
+    SELECT id, slug, client_key
+    FROM tracks
+    WHERE slug = :slug OR client_key = :clientKey
+    FOR UPDATE
+  </select>
+
+  <insert id="insert">
+    INSERT INTO tracks (
+      slug, client_key, title, artist, audio_key, cover_key, status, sort_order, unlock_level,
+      audio_format, difficulty_stars, created_at, updated_at
+    ) VALUES (
+      :slug, :clientKey, :title, :artist, :audioKey, :coverKey, :status, :sortOrder, :unlockLevel,
+      :audioFormat, :difficultyStars, :createdAt, :updatedAt
+    )
+  </insert>
+
+  <update id="update">
+    UPDATE tracks
+    SET title = :title,
+        artist = :artist,
+        audio_key = :audioKey,
+        cover_key = :coverKey,
+        status = :status,
+        sort_order = :sortOrder,
+        unlock_level = :unlockLevel,
+        audio_format = :audioFormat,
+        difficulty_stars = :difficultyStars,
+        created_at = COALESCE(created_at, :createdAt),
+        updated_at = :updatedAt
+    WHERE slug = :slug
+  </update>
+
+  <insert id="upsertPlaySettings">
+    INSERT INTO track_play_settings (track_id, bpm, practice_bpm, first_beat_ms, end_ms)
+    SELECT id, :bpm, :practiceBpm, :firstBeatMs, :endMs
+    FROM tracks
+    WHERE slug = :slug
+    ON DUPLICATE KEY UPDATE bpm = :bpm, practice_bpm = :practiceBpm,
+      first_beat_ms = :firstBeatMs, end_ms = :endMs
+  </insert>
+
+  <select id="getClientKeyLength">
+    SELECT CHARACTER_MAXIMUM_LENGTH AS max_length
+    FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'tracks' AND COLUMN_NAME = 'client_key'
+  </select>
+
+  <update id="widenClientKey">
+    ALTER TABLE tracks MODIFY COLUMN client_key VARCHAR(64) NOT NULL
+  </update>
+  <update id="editDetails">
+    UPDATE tracks t
+    JOIN track_play_settings p ON p.track_id = t.id
+    SET t.title = :title, t.artist = :artist, t.difficulty_stars = :difficultyStars,
+        t.unlock_level = :unlockLevel, t.sort_order = :sortOrder, t.updated_at = :updatedAt,
+        p.bpm = :bpm, p.practice_bpm = :practiceBpm, p.first_beat_ms = :firstBeatMs, p.end_ms = :endMs
+    WHERE t.slug = :slug
+      AND (t.updated_at = :expectedUpdatedAt OR (t.updated_at IS NULL AND :expectedUpdatedAt IS NULL))
+  </update>
+  <select id="lockUnlockLevel">
+    SELECT unlock_level, updated_at
+    FROM tracks
+    WHERE slug = :slug
+    FOR UPDATE
+  </select>
+
+  <update id="setUnlockLevel">
+    UPDATE tracks
+    SET unlock_level = :unlockLevel, updated_at = :updatedAt
+    WHERE slug = :slug
+  </update>
+  <update id="setPublication">
+    UPDATE tracks
+    SET status = :status, updated_at = :updatedAt
+    WHERE slug = :slug
+      AND (updated_at = :expectedUpdatedAt OR (updated_at IS NULL AND :expectedUpdatedAt IS NULL))
+  </update>
+</mapper>

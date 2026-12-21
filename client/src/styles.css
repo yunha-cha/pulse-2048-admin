@@ -117,6 +117,44 @@ main {
   gap: 9px
 }
 
+.bar button {
+  min-height: 41px;
+}
+
+.track-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 41px;
+  padding: 8px 10px;
+}
+
+.track-filter-toggle[aria-expanded=true] {
+  background: #ebf1fc;
+  border-color: #a8bcec;
+  color: var(--blue-dark);
+}
+
+.track-filters:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 12px;
+  padding: 0 18px 14px;
+}
+
+.track-filters label {
+  display: grid;
+  gap: 5px;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.track-filters select {
+  width: 100%;
+  color: var(--ink);
+}
+
 .list-title {
   padding: 16px 18px 0;
   display: flex;

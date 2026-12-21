@@ -6,8 +6,6 @@ import { ValidateError } from 'tsoa';
 import { RegisterRoutes } from './generated/routes';
 import openapi from './generated/swagger.json';
 
-
-
 export const app = express();
 
 app.disable('x-powered-by');
@@ -24,9 +22,11 @@ app.use('/api/track-assets', express.static(trackAssetsDir, {
 }));
 app.use('/api', (_request, response) => response.status(404).json({ message: 'Route not found' }));
 
-app.use(express.static(resolve(__dirname, '../client')));
-
-
+const clientDir = resolve(__dirname, '../client');
+app.use(express.static(clientDir));
+app.get('/manager{/{*page}}', (_request, response) => {
+  response.sendFile(resolve(clientDir, 'index.html'));
+});
 
 const handleError: ErrorRequestHandler = (error, _request, response, next) => {
 
